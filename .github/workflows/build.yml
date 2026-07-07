@@ -28,6 +28,15 @@ jobs:
       - name: Grant Execute Permission for Gradle Wrapper
         run: chmod +x gradlew
 
+      - name: Validate and Fix Gradle Wrapper
+        run: |
+          if ! jar tf gradle/wrapper/gradle-wrapper.jar >/dev/null 2>&1; then
+            echo "Gradle wrapper jar is corrupt or invalid! Regenerating using system Gradle..."
+            gradle wrapper
+          else
+            echo "Gradle wrapper jar is valid."
+          fi
+
       - name: Install Android NDK
         run: |
           echo "y" | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true

@@ -1,0 +1,6 @@
+# Treat all jar files as binary to prevent git line-ending corruption
+*.jar binary
+
+# Ensure gradlew uses LF line endings
+gradlew text eol=lf
+gradlew.bat text eol=crlf
