@@ -1,0 +1,6 @@
+{
+  "name": "Revamped FM Radio",
+  "description": "A modernized Qualcomm FM Radio diagnostic and testing tool prepared for Android 16.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
