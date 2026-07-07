@@ -153,3 +153,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
     jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
   }
 }
+
+tasks.configureEach {
+  if (name.contains("ArtProfile", ignoreCase = true)) {
+    enabled = false
+  }
+}
